@@ -78,11 +78,11 @@ L'analyse conjointe des cartes produites sous QGIS et des indicateurs statistiqu
 * **Sur l'exposition des infrastructures routières (H2) :** La **Carte 1** et la **Carte 2** mettent en évidence une forte opposition spatiale entre le littoral et l'intérieur des terres. Les tronçons de `input_routes_littorales` présentant les niveaux d'inondation les plus élevés (`DN = 4` et `DN = 5`) se concentrent sur la bande côtière du comté de **Bay** (notamment autour de Panama City et Mexico Beach), directement exposée à l'onde de tempête lors de l'atterrissage en catégorie 5. À l'inverse, les comtés intérieurs de **Calhoun** et **Jackson** sont dominés par le réseau de `input_routes_interieures` (non submergé), où les dommages proviennent essentiellement des vents violents (catégories 3 et 4).
 * **Sur le rôle de la vulnérabilité socio-économique (H1) :** Le croisement entre l'indice `SVI` (`RPL_THEMES`) et le taux de dégâts par comté révèle que **bien que les comtés intérieurs comme Calhoun et Jackson affichent un SVI très élevé (0.72 – 0.95), le comté côtier de Bay subit les dégâts matériels bruts les plus lourds malgré un SVI plus modéré (0.40 – 0.57)**. L'hypothèse **H1** est donc **confirmée**, mais aussi **nuancée** : la vulnérabilité sociale existante aggrave la fragilité des territoires intérieurs, mais l'intensité physique de l'aléa côtier reste le facteur déterminant des dégâts immédiats.
 
-![alt text](img/Carte_générale_Michael.png) 
+![alt text](img/Carte_générale_Michael.png) </br> 
 
-![alt text](img/carte_centrée_comtés.png)
+![alt text](img/carte_centrée_comtés.png) <br/>
 
-![alt text](img/image.png) 
+![alt text](img/image.png) <br/>
 
 ---
 
