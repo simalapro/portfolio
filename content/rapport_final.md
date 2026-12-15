@@ -67,7 +67,8 @@ La chaîne de traitement a été automatisée via le **Modeleur graphique de QGI
 6. **Application automatique de la symbologie (*Set layer style*) :**
    * Attribution des fichiers de style `.qml` relatifs à chaque couche finale pour garantir une restitution cartographique identique lors de toute réexécution du modèle.
 
-*Schéma complet de la chaîne de pré-traitement dans le Modeleur graphique QGIS (`.model3`).*
+*Schéma complet de la chaîne de pré-traitement dans le Modeleur graphique QGIS (`.model3`).* </br>
+
 ![alt text](img/model3.png)
 
 ## 2.3 Résultats
@@ -78,8 +79,11 @@ L'analyse conjointe des cartes produites sous QGIS et des indicateurs statistiqu
 * **Sur le rôle de la vulnérabilité socio-économique (H1) :** Le croisement entre l'indice `SVI` (`RPL_THEMES`) et le taux de dégâts par comté révèle que **bien que les comtés intérieurs comme Calhoun et Jackson affichent un SVI très élevé (0.72 – 0.95), le comté côtier de Bay subit les dégâts matériels bruts les plus lourds malgré un SVI plus modéré (0.40 – 0.57)**. L'hypothèse **H1** est donc **confirmée**, mais aussi **nuancée** : la vulnérabilité sociale existante aggrave la fragilité des territoires intérieurs, mais l'intensité physique de l'aléa côtier reste le facteur déterminant des dégâts immédiats.
 
 ![alt text](img/Carte_générale_Michael.png) </br></br>
+
 ![alt text](img/carte_centrée_comtés.png)</br></br>
+
 ![alt text](img/image.png) </br></br>
+
 ---
 
 ### 1) Régression spatialisée et cartographie des prédictions
