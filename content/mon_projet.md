@@ -247,9 +247,9 @@ fig.suptitle("Matrices de corrélation de Pearson", fontsize=13, fontweight="bol
 plt.show()
 ```
 **Analyse exploratoire**</br></br>
-![alt text](image.png) </br></br>
-![alt text](image-1.png)</br></br>
-![alt text](image-2.png)</br></br>
+![alt text](img/image.png) </br></br>
+![alt text](img/image-1.png)</br></br>
+![alt text](img/image-2.png)</br></br>
 
 
 ## 4. Chaîne de pré-traitements
@@ -315,7 +315,7 @@ print(f"\nParamètres du modèle final : {TARGET_COL} = {reg_final.intercept_:.4
 print(f"Métriques d'ajustement global : R² = {r2_train:.4f} | RMSE = {rmse_train:.4f} | MAE = {mae_train:.4f}")
 
 ```
-![alt text](image-3.png)</br>
+![alt text](img/image-3.png)</br>
 
 ## 6. Résidus
 
@@ -421,7 +421,7 @@ axes[1].axis("off")
 plt.tight_layout()
 plt.show()
 ```
-![alt text](image-4.png)
+![alt text](img/image-4.png)
 
 ## 7. Prédictions et incertitudes
 
@@ -567,10 +567,10 @@ axes[1].set_axis_off()
 plt.tight_layout()
 plt.show()
 ```
-![alt text](image-5.png)
-![alt text](image-6.png)
-![alt text](image-7.png)
-![alt text](image-8.png)</br>
+![alt text](img/image-5.png)
+![alt text](img/image-6.png)
+![alt text](img/image-7.png)
+![alt text](img/image-8.png)</br>
 
 ## 8. Export
 
@@ -600,7 +600,7 @@ gdf_analyse[cols_results_export].to_file(GPKG_PATH, layer=OUT_LAYER_RESULTS, dri
 
 print(gpd.list_layers(GPKG_PATH))
 ```
-![alt text](image-9.png) </br>
+![alt text](img/image-9.png) </br>
 ## 9. Conclusion
 
 ### Réponse à la question de recherche
