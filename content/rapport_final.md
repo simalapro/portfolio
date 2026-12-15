@@ -107,7 +107,7 @@ $$\widehat{\text{Dégâts}}_i = \beta_0 + \beta_1 \cdot \text{SVI}_i$$
 
 ### Lien de téléchargement et architecture du projet empaqueté
 L'intégralité du projet empaqueté (archive `.zip` de taille inférieure à $2\text{ Go}$) est accessible en téléchargement public à l'adresse suivante :
-* **Lien de téléchargement :** `[Insérer ici ton lien public SWITCHdrive / Drive / Zenodo / GitHub]`
+* **Lien de téléchargement :** `(https://unils-my.sharepoint.com/:u:/r/personal/simeon_ponserre_unil_ch/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fsimeon%5Fponserre%5Funil%5Fch%2FDocuments%2FDesktop%2FPrises%20de%20notes%20r%C3%A9sum%C3%A9es%20UNIL%2F3eme%20ann%C3%A9e%2Fg%C3%A9oinfo%202%2Fponserre%5Fsim%C3%A9on%5Fprojet%2Ezip&parent=%2Fpersonal%2Fsimeon%5Fponserre%5Funil%5Fch%2FDocuments%2FDesktop%2FPrises%20de%20notes%20r%C3%A9sum%C3%A9es%20UNIL%2F3eme%20ann%C3%A9e%2Fg%C3%A9oinfo%202&share=cQp9l50V1IHcR52pxvD4lgbmEgUDW0Mh0XbaM4blIxW95l11Mw)`
 
 L'archive est organisée de manière autonome et reproductible selon l'arborescence suivante :
 * `projet_ouragan_michael.qgz` : projet QGIS principal configuré avec des chemins relatifs (`./`), incluant les deux mises en page cartographiques finales et la carte des prédictions.
