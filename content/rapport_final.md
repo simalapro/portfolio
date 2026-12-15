@@ -67,7 +67,8 @@ La chaîne de traitement a été automatisée via le **Modeleur graphique de QGI
 6. **Application automatique de la symbologie (*Set layer style*) :**
    * Attribution des fichiers de style `.qml` relatifs à chaque couche finale pour garantir une restitution cartographique identique lors de toute réexécution du modèle.
 
-> *Voir **Annexe 1** : Schéma complet de la chaîne de pré-traitement dans le Modeleur graphique QGIS (`.model3`).* ATTENTION METTRE ANNEXE!!!!!!!!!!!!
+> *Schéma complet de la chaîne de pré-traitement dans le Modeleur graphique QGIS (`.model3`).*
+![alt text](img/model3.png)
 
 ## 2.3 Résultats
 
