@@ -13,7 +13,7 @@ Le but de ce projet est d'analyser le **taux de dégâts causés par l'ouragan**
 
 ### Hypothèses
 * **H1 (Effet amplificateur de la vulnérabilité socio-économique) :** La vulnérabilité socio-économique de chaque comté permet d'expliquer l'étendue des dégâts subis par le passage de l'ouragan Michael, que ce soit des dégâts réversibles ou non. Cette hypothèse est **rejetée** dans le cas ou le R^2 est *inférieur* à 50%
-* **H2 :**  Il n'y a pas de corrélation entre la vulnérabilité socio-économique de chaque comté et le taux de dégâts subis, que ce soit destruction totale ou dommages structurels réversibles. Cette hypothèse est rejetée dans le cas ou le R^2 est *supérieur* à 50%
+* **H2 :**  Il n'y a pas de corrélation entre la vulnérabilité socio-économique de chaque comté et le taux de dégâts subis, que ce soit destruction totale ou dommages structurels réversibles. Cette hypothèse est rejetée dans le cas ou le $R^2$ est *supérieur* à 50%
 
 ### Plan d'étude
 1. **Traitement spatial sous QGIS (*Model Designer*) :** extraction de la trajectoire de l'ouragan Michael et des comtés directement traversés (**Bay**, **Calhoun**, **Jackson**), découpage du réseau routier floridien, qualification des routes littorales par intersection avec les zones inondées (`DN`) et jointure des données de dégâts et de vulnérabilité sociale (`SVI`).
