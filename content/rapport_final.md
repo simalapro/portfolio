@@ -6,14 +6,14 @@ En octobre 2018, l'**ouragan Michael**, un **ouragan de catégorie 5**, et la pr
 
 L'intensité de l'ouragan a causé la mort de **72 personnes**, dont **57 aux États-Unis** et des dégâts s'élevant jusqu'à **25 milliards de dollars** ainsi que la destruction quasiment totale de la ville de **Mexico Beach** et de lourds dégâts sur la ville de **Panama City**, au-dessus de laquelle l’ouragan est resté près d’une heure et demie. Le 8 octobre, l'état d'urgence est déclaré par le gouverneur de l'état de Floride, affectant **120'000 personnes**.
 
-En effet, le but de ce projet est d'analyser le **taux de dégâts causés par l'ouragan** selon la **vulnérabilité socio-économique (SVI)** de chaque comté directement touchés par la catastrophe. Le but est donc de voir s'il y a corrélation entre les dégâts de l'ouragan et les SVI de chaque comté touché.
+Le but de ce projet est d'analyser le **taux de dégâts causés par l'ouragan** selon la **vulnérabilité socio-économique (SVI)** de chaque comté directement touchés par la catastrophe. Le but est donc de voir s'il y a corrélation entre les dégâts de l'ouragan et les SVI de chaque comté touché.
 
 ### Question de recherche
 *Dans quelle mesure la vulnérabilité socio-économique (SVI) des territoires touchés peut-elle expliquer les dégâts subis lors de catastrophes naturelles ? Exemple de l'ouragan Michael.*
 
 ### Hypothèses
-* **H1 (Effet amplificateur de la vulnérabilité socio-économique) :** La vulnérabilité socio-économique de chaque comté permet d'expliquer l'étendue des dégâts subis par le passage de l'ouragan Michael, que ce soit des dégâts réversibles ou non.
-* **H2**  Il n'y a pas de corrélation entre la vulnérabilité socio-économique de chaque comté et le taux de dégâts subis, que ce soit destruction totale ou dommages structurels réversibles.
+* **H1 (Effet amplificateur de la vulnérabilité socio-économique) :** La vulnérabilité socio-économique de chaque comté permet d'expliquer l'étendue des dégâts subis par le passage de l'ouragan Michael, que ce soit des dégâts réversibles ou non. Cette hypothèse est **rejetée** dans le cas ou le R^2 est *inférieur* à 50%
+* **H2 :**  Il n'y a pas de corrélation entre la vulnérabilité socio-économique de chaque comté et le taux de dégâts subis, que ce soit destruction totale ou dommages structurels réversibles. Cette hypothèse est rejetée dans le cas ou le R^2 est *supérieur* à 50%
 
 ### Plan d'étude
 1. **Traitement spatial sous QGIS (*Model Designer*) :** extraction de la trajectoire de l'ouragan Michael et des comtés directement traversés (**Bay**, **Calhoun**, **Jackson**), découpage du réseau routier floridien, qualification des routes littorales par intersection avec les zones inondées (`DN`) et jointure des données de dégâts et de vulnérabilité sociale (`SVI`).
@@ -64,9 +64,6 @@ La chaîne de traitement a été automatisée via le **Modeleur graphique de QGI
    * *Opération :* jointure attributaire sur le nom normalisé du comté pour associer l'indice de vulnérabilité sociale (`RPL_THEMES`) et le taux de dégâts subis.
    * *Sortie :* `countys_avec_degats`.
 
-6. **Application automatique de la symbologie (*Set layer style*) :**
-   * Attribution des fichiers de style `.qml` relatifs à chaque couche finale pour garantir une restitution cartographique identique lors de toute réexécution du modèle.
-
 *Schéma complet de la chaîne de pré-traitement dans le Modeleur graphique QGIS (`.model3`).* </br>
 
 ![alt text](img/model3.png)
@@ -75,8 +72,7 @@ La chaîne de traitement a été automatisée via le **Modeleur graphique de QGI
 
 ### Analyse cartographique et statistique au regard des hypothèses
 L'analyse conjointe des cartes produites sous QGIS et des indicateurs statistiques permet de confronter nos résultats aux hypothèses initiales :
-* **Sur l'exposition des infrastructures routières (H2) :** La **Carte 1** et la **Carte 2** mettent en évidence une forte opposition spatiale entre le littoral et l'intérieur des terres. Les tronçons de `input_routes_littorales` présentant les niveaux d'inondation les plus élevés (`DN = 4` et `DN = 5`) se concentrent sur la bande côtière du comté de **Bay** (notamment autour de Panama City et Mexico Beach), directement exposée à l'onde de tempête lors de l'atterrissage en catégorie 5. À l'inverse, les comtés intérieurs de **Calhoun** et **Jackson** sont dominés par le réseau de `input_routes_interieures` (non submergé), où les dommages proviennent essentiellement des vents violents (catégories 3 et 4).
-* **Sur le rôle de la vulnérabilité socio-économique (H1) :** Le croisement entre l'indice `SVI` (`RPL_THEMES`) et le taux de dégâts par comté révèle que **bien que les comtés intérieurs comme Calhoun et Jackson affichent un SVI très élevé (0.72 – 0.95), le comté côtier de Bay subit les dégâts matériels bruts les plus lourds malgré un SVI plus modéré (0.40 – 0.57)**. L'hypothèse **H1** est donc **confirmée**, mais aussi **nuancée** : la vulnérabilité sociale existante aggrave la fragilité des territoires intérieurs, mais l'intensité physique de l'aléa côtier reste le facteur déterminant des dégâts immédiats. </br>
+* **Le rôle de la vulnérabilité socio-économique :** Le croisement entre l'indice `SVI` (`RPL_THEMES`) et le taux de dégâts par comté révèle que **bien que les comtés intérieurs comme Calhoun et Jackson affichent un SVI très élevé (0.72 – 0.95), le comté côtier de Bay subit les dégâts matériels bruts les plus lourds malgré un SVI plus modéré (0.40 – 0.57)**. L'hypothèse **H1** est donc **confirmée**, avec un R^2 de *50.027%* mais aussi **nuancée**, par sa faible valeur malgré tout : la vulnérabilité sociale existante aggrave la fragilité des territoires intérieurs, mais l'intensité physique de l'aléa côtier reste le facteur déterminant des dégâts immédiats. Cela peut être étendu au fait que le comté de Jackson présente le SVI le plus élevé et a subi plus de dégâts matériels que le comté de Calhoun, qui lui, est moins vulnérable socio-économiquement, ce qui nous permet de dire que des SVI plus élevés peuvent entraîner des dégâts structurels plus élevés en cas de catastrophe. Le comté de Bay est le plus touché, et cela logiquement, par son aspect côtier. </br>
 
 ![alt text](img/carte_generale_michael.png)
 
@@ -105,8 +101,7 @@ $$\widehat{\text{Dégâts}}_i = \beta_0 + \beta_1 \cdot \text{SVI}_i$$
 | **Incertitude d'estimation** | Faible taille de l'échantillon spatial ($n = 3$ comtés traversés, $1$ degré de liberté) et omission de variables physiques locales (hauteur d'onde de tempête, distance à la côte) dans le modèle univarié. | • Erreur de prédiction du modèle (ajustement global) : **$\text{RMSE} = \pm 8\,500.21\text{ structures}$** ($\text{MAE} = 7\,937.45\text{ structures}$)<br>• Erreur hors-échantillon (LOOCV) : **$\text{RMSE}_{\text{LOOCV}} = \pm 34\,131.21\text{ structures}$**<br>• Demi-largeur moyenne de l'intervalle de prédiction à 95 % : **$\pm 241\,123\text{ structures}$** (entre $\pm 216\,380$ et $\pm 259\,070\text{ structures}$) |
 | **Incertitude de visualisation** | Discrétisation des variables continues (SVI, prédictions) en 5 classes choroplèthes, généralisation des polylignes routières et agrégation par polygone administratif (effet MAUP). | • Seuils de classes SVI : pas de **$0.15$ à $0.20$** (sans unité)<br>• Précision d'affichage cartographique à l'échelle $1:1\,500\,000$ ($0.2\text{ mm}$ sur carte) : **$\approx \pm 300\text{ m}$** sur le terrain |
 
-**Discussion des écarts et limites :** Les résultats s'écartent d'une corrélation positive entre SVI et dégâts en raison de la forte hétérogénéité physique entre le littoral (submersion marine massive sur le comté urbanisé de Bay) et l'intérieur des terres (vents seuls sur les comtés ruraux de Calhoun et Jackson). De plus, la faible taille de l'échantillon de comtés directement traversés ($n = 3$, avec $p = 0.498$ et $R^2_{\text{LOOCV}} = -7.02$) et l'agrégation des données à l'échelle du comté (effet de bord et MAUP) élargissent fortement les intervalles de prédiction et limitent le pouvoir explicatif du modèle univarié.
-
+**Discussion des écarts et limites :** Les résultats s'écartent d'une corrélation positive entre SVI et dégâts en raison de la forte hétérogénéité physique entre le littoral (submersion marine massive sur le comté urbanisé de Bay) et l'intérieur des terres (vents seuls sur les comtés ruraux de Calhoun et Jackson). De plus, la faible taille de l'échantillon de comtés directement traversés ($n = 3$, avec $p = 0.498$ et $R^2_{\text{LOOCV}} = -7.02$) et l'agrégation des données à l'échelle du comté (effet de bord et MAUP) élargissent fortement les intervalles de prédiction et limitent le pouvoir explicatif du modèle univarié. Les grands écarts des variables de prédiction nous montrent le petit nombre de comtés étudiés nous provoque une grand disparité dans les modèles prédictifs, ce qui ne nous permet pas de faire des conclusions définitives dans ce travail. Travailler de manière globale pour toute la Panhandle floridienne est possible, mais compte tenu du temps donné pour réaliser ce projet, ce n'était pas réalisable.
 ## 2.4 Données et métadonnées
 
 ### Lien de téléchargement et architecture du projet empaqueté
