@@ -125,4 +125,4 @@ L'archive est organisée de manière autonome et reproductible selon l'arboresce
 * **Reusable :** La chaîne de traitement est entièrement documentée et automatisée via le fichier `.model3` et le notebook Python ; chaque couche du GeoPackage intègre ses propres métadonnées (source d'origine, licence publique, description des champs attributaires et incertitudes associées) permettant une réutilisation directe sur d'autres événements cycloniques.
 
 ---
-
+Google Gemini a été utilisé pour le débogage (assistance au codage Python et au format MarkDown) ainsi pour la correction orthographique et la relecture du rapport. Le traitement des données, leur analyse, le contenu du texte et la visualisation des cartes a été réalisé par moi même.
